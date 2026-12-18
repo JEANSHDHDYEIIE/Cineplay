@@ -3,154 +3,178 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
 <title>CINEPLAY</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#101010;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#080808;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:sticky;
- top:0;
-}
-.logo{
- color:#ed1717;
- font-size:27px;
- font-weight:bold;
-}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #222}
+.logo{font-size:25px;font-weight:bold;color:#ed101b}
 .logo span{color:white}
-nav{color:#ddd;font-size:13px}
-.hero{
- padding:55px 22px;
- background:linear-gradient(90deg,#000, #4b0909);
- min-height:240px;
-}
-.hero h1{font-size:32px}
-.hero p{color:#ccc;max-width:300px}
-button{
- background:#e50914;
- color:white;
- border:0;
- padding:12px 20px;
- border-radius:5px;
- font-weight:bold;
-}
-.search{padding:20px}
-input{
- width:100%;
- padding:14px;
- border-radius:6px;
- border:0;
- background:#252525;
- color:white;
- font-size:16px;
-}
-h2{margin:15px 20px}
-.movies{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:14px;
- padding:15px;
-}
-.movie{
- background:#202020;
- border-radius:8px;
- overflow:hidden;
-}
-.poster{
- height:145px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:45px;
- background:linear-gradient(140deg,#650000,#161616);
-}
-.movie h3{font-size:15px;margin:12px}
-.movie p{font-size:12px;color:#aaa;margin:0 12px 12px}
-.movie button{margin:0 12px 12px;padding:9px}
-footer{
- text-align:center;
- padding:30px;
- color:#888;
- font-size:12px;
-}
+nav button{background:none;color:white;padding:8px;font-size:12px}
+button{border:0;cursor:pointer}
+.hero{padding:45px 22px;background:linear-gradient(90deg,#000,#590909);min-height:250px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero p{color:#ddd;max-width:300px}
+.red{background:#ed101b;color:white;padding:12px 18px;border-radius:5px;font-weight:bold}
+.search{padding:18px}
+input{width:100%;padding:14px;border:1px solid #333;background:#202020;color:white;border-radius:7px;font-size:15px}
+.categories{display:flex;gap:9px;padding:0 15px 18px;overflow:auto}
+.categories button{background:#242424;color:white;border-radius:20px;padding:10px 16px;white-space:nowrap}
+.categories button.active{background:#e50914}
+h2{font-size:19px;margin:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:12px}
+.movie{background:#191919;border-radius:8px;overflow:hidden}
+.poster{height:190px;width:100%;object-fit:cover;background:#333}
+.info{padding:10px}
+.info h3{font-size:14px;margin:3px 0 7px}
+.info p{font-size:11px;color:#aaa;margin:0 0 10px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.watch{background:#e50914;color:white;padding:9px;border-radius:5px;flex:1}
+.fav{background:#333;color:white;padding:9px;border-radius:5px}
+.ad{margin:20px 15px;background:#181818;border:1px dashed #555;padding:20px;text-align:center;color:#aaa;border-radius:7px;font-size:13px}
+#player{display:none;padding:15px;background:#151515}
+video{width:100%;background:black}
+#player h2{margin:10px 0}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">CINE<span>PLAY</span></div>
- <nav>INÍCIO | FILMES | SÉRIES</nav>
+<div class="logo">CINE<span>PLAY</span></div>
+<nav>
+<button onclick="inicio()">INÍCIO</button>
+<button onclick="mostrarFavoritos()">♥</button>
+</nav>
 </header>
 
-<section class="hero">
- <h1>Seu cinema começa aqui.</h1>
- <p>Descubra filmes, histórias e grandes aventuras em um só lugar.</p>
- <button onclick="document.getElementById('catalogo').scrollIntoView()">EXPLORAR</button>
+<section class="hero" id="inicio">
+<h1>Seu cinema começa aqui.</h1>
+<p>Descubra grandes histórias e aproveite seu entretenimento favorito.</p>
+<button class="red" onclick="document.getElementById('catalogo').scrollIntoView()">EXPLORAR FILMES</button>
 </section>
 
+<div class="ad">ESPAÇO PUBLICITÁRIO<br>Publicidade poderá aparecer aqui.</div>
+
 <div class="search">
- <input id="pesquisa" placeholder="🔎 Buscar filmes..." oninput="buscar()">
+<input id="pesquisa" placeholder="🔎 Buscar filmes e séries..." oninput="buscar()">
 </div>
 
-<h2 id="catalogo">🍿 Destaques</h2>
-
-<div class="movies" id="filmes">
-
-<div class="movie">
- <div class="poster">🎬</div>
- <h3>A Grande Aventura</h3>
- <p>Aventura • Demonstração</p>
- <button onclick="alert('Em breve!')">Assistir</button>
+<div class="categories">
+<button class="active" onclick="categoria('Todos',this)">Todos</button>
+<button onclick="categoria('Ação',this)">Ação</button>
+<button onclick="categoria('Comédia',this)">Comédia</button>
+<button onclick="categoria('Terror',this)">Terror</button>
+<button onclick="categoria('Romance',this)">Romance</button>
+<button onclick="categoria('Série',this)">Séries</button>
 </div>
 
-<div class="movie">
- <div class="poster">🚀</div>
- <h3>Além das Estrelas</h3>
- <p>Ficção científica • Demonstração</p>
- <button onclick="alert('Em breve!')">Assistir</button>
+<h2 id="catalogo">🍿 Catálogo</h2>
+<div class="grid" id="filmes"></div>
+
+<div id="player">
+<h2 id="tituloPlayer">Assistindo</h2>
+<video id="video" controls playsinline></video>
+<button class="red" onclick="fecharPlayer()">FECHAR</button>
 </div>
 
-<div class="movie">
- <div class="poster">🕵️</div>
- <h3>O Mistério</h3>
- <p>Suspense • Demonstração</p>
- <button onclick="alert('Em breve!')">Assistir</button>
-</div>
-
-<div class="movie">
- <div class="poster">👻</div>
- <h3>A Casa Sombria</h3>
- <p>Terror • Demonstração</p>
- <button onclick="alert('Em breve!')">Assistir</button>
-</div>
-
-</div>
+<div class="ad">ESPAÇO PUBLICITÁRIO</div>
 
 <footer>
- CINEPLAY © 2026<br>
- Seu entretenimento em um só lugar.
+CINEPLAY © 2026<br>
+Entretenimento gratuito e autorizado.
 </footer>
 
 <script>
-function buscar(){
- const termo=document.getElementById('pesquisa').value.toLowerCase();
- document.querySelectorAll('.movie').forEach(filme=>{
- filme.style.display=filme.innerText.toLowerCase().includes(termo)?'block':'none';
- });
-}
-</script>
+const dados=[
+{nome:"Big Buck Bunny",tipo:"Comédia",ano:"2008",img:"https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217",video:"https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"},
+{nome:"Sintel",tipo:"Ação",ano:"2010",img:"https://durian.blender.org/wp-content/uploads/2010/05/sintel_poster.jpg",video:"https://media.w3.org/2010/05/sintel/trailer.mp4"},
+{nome:"Tears of Steel",tipo:"Ficção",ano:"2012",img:"https://mango.blender.org/wp-content/uploads/2013/05/01_thom_celia_bridge.jpg",video:"https://media.w3.org/2010/05/sintel/trailer.mp4"},
+{nome:"Filme de Terror",tipo:"Terror",ano:"Em breve",img:"https://placehold.co/400x600/250000/ffffff?text=TERROR",video:""},
+{nome:"Histórias de Amor",tipo:"Romance",ano:"Em breve",img:"https://placehold.co/400x600/500020/ffffff?text=ROMANCE",video:""},
+{nome:"Diversão Total",tipo:"Comédia",ano:"Em breve",img:"https://placehold.co/400x600/202020/ffffff?text=COMEDIA",video:""}
+];
 
+let atual="Todos";
+let favoritos=JSON.parse(localStorage.getItem("cine_favs")||"[]");
+
+function render(lista=dados){
+const area=document.getElementById("filmes");
+area.innerHTML="";
+lista.forEach((f)=>{
+let original=dados.indexOf(f);
+let div=document.createElement("div");
+div.className="movie";
+div.innerHTML=`
+<img class="poster" src="${f.img}" alt="${f.nome}">
+<div class="info">
+<h3>${f.nome}</h3>
+<p>${f.tipo} • ${f.ano}</p>
+<div class="actions">
+<button class="watch">ASSISTIR</button>
+<button class="fav">${favoritos.includes(original)?"♥":"♡"}</button>
+</div>
+</div>`;
+div.querySelector(".watch").onclick=()=>assistir(original);
+div.querySelector(".fav").onclick=()=>favoritar(original);
+area.appendChild(div);
+});
+}
+
+function buscar(){
+let q=document.getElementById("pesquisa").value.toLowerCase();
+render(dados.filter(f=>f.nome.toLowerCase().includes(q)||f.tipo.toLowerCase().includes(q)));
+}
+
+function categoria(tipo,botao){
+atual=tipo;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+botao.classList.add("active");
+render(tipo==="Todos"?dados:dados.filter(f=>f.tipo===tipo));
+}
+
+function favoritar(i){
+if(favoritos.includes(i))favoritos=favoritos.filter(x=>x!==i);
+else favoritos.push(i);
+localStorage.setItem("cine_favs",JSON.stringify(favoritos));
+if(atual==="Favoritos")mostrarFavoritos();
+else buscar();
+}
+
+function mostrarFavoritos(){
+atual="Favoritos";
+document.getElementById("catalogo").innerText="♥ Meus favoritos";
+render(dados.filter((f,i)=>favoritos.includes(i)));
+document.getElementById("catalogo").scrollIntoView();
+}
+
+function inicio(){
+atual="Todos";
+document.getElementById("catalogo").innerText="🍿 Catálogo";
+document.getElementById("pesquisa").value="";
+render();
+window.scrollTo(0,0);
+}
+
+function assistir(i){
+let f=dados[i];
+if(!f.video){alert("Este conteúdo estará disponível em breve.");return;}
+document.getElementById("tituloPlayer").innerText=f.nome;
+let v=document.getElementById("video");
+v.src=f.video;
+document.getElementById("player").style.display="block";
+document.getElementById("player").scrollIntoView();
+v.play().catch(()=>{});
+}
+
+function fecharPlayer(){
+let v=document.getElementById("video");
+v.pause();v.removeAttribute("src");v.load();
+document.getElementById("player").style.display="none";
+}
+render();
+</script>
 </body>
 </html>
