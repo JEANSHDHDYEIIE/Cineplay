@@ -3,149 +3,334 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>CINEPLAY</title>
+<title>CINEPLAY - Seu cinema online</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial}
-header{background:#080808;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#ed101b}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{
+background:#080808;padding:18px 16px;
+display:flex;justify-content:space-between;
+align-items:center;position:sticky;top:0;z-index:10
+}
+.logo{font-size:27px;font-weight:bold;color:#ed101b}
 .logo span{color:white}
-button{border:0;cursor:pointer}
-nav button{background:none;color:white;padding:8px}
-.hero{padding:40px 22px;background:linear-gradient(90deg,#000,#650909)}
-.hero h1{font-size:30px}
-.hero p{color:#ddd}
-.red{background:#e50914;color:white;padding:12px 18px;border-radius:5px;font-weight:bold}
-.ad{margin:18px 14px;padding:20px;text-align:center;background:#191919;border:1px dashed #555;color:#aaa;border-radius:7px;font-size:13px}
-.search{padding:15px}
-input{width:100%;padding:14px;background:#222;border:1px solid #444;border-radius:7px;color:white;font-size:16px}
-.categories{display:flex;gap:9px;padding:10px 14px;overflow-x:auto}
-.categories button{background:#252525;color:white;border-radius:20px;padding:10px 16px;white-space:nowrap}
-.categories button.active{background:#e50914}
-h2{font-size:20px;margin:18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:12px}
-.movie{background:#1b1b1b;border-radius:9px;overflow:hidden}
-.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#333}
-.info{padding:10px}
-.info h3{font-size:14px;margin:3px 0 7px}
-.info p{font-size:12px;color:#bbb;min-height:30px}
+nav button{background:none;color:white;padding:8px;font-size:14px}
+.hero{
+padding:45px 22px;
+background:linear-gradient(90deg,#050505,#650909)
+}
+.hero h1{font-size:34px;margin:0 0 15px}
+.hero p{color:#ddd;font-size:17px;line-height:1.5}
+.red{background:#ed101b;color:white;padding:14px 20px;
+border:0;border-radius:6px;font-weight:bold}
+.ad{
+margin:18px 14px;padding:22px;text-align:center;
+background:#191919;border:1px dashed #555;
+border-radius:8px;color:#aaa
+}
+.search{padding:16px}
+input{
+width:100%;padding:15px;background:#222;
+border:1px solid #444;border-radius:8px;
+color:white;font-size:16px
+}
+.categories{
+display:flex;gap:9px;padding:10px 14px;
+overflow-x:auto
+}
+.categories button{
+background:#252525;color:white;
+border:0;border-radius:22px;
+padding:12px 18px;white-space:nowrap
+}
+.categories button.active{background:#ed101b}
+h2{font-size:22px;margin:22px 18px}
+.grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;padding:12px
+}
+.movie{
+background:#1b1b1b;border-radius:10px;overflow:hidden;
+min-width:0
+}
+.poster{
+width:100%;aspect-ratio:2/3;object-fit:cover;
+background:#333;display:block
+}
+.info{padding:11px}
+.info h3{font-size:15px;margin:3px 0 8px}
+.info p{font-size:12px;color:#bbb;line-height:1.5;min-height:48px}
+.tag{font-size:10px;color:#aaa;margin-bottom:9px}
 .actions{display:flex;gap:5px}
-.watch{background:#e50914;color:white;padding:10px;border-radius:5px;flex:1}
-.fav{background:#333;color:white;padding:10px;border-radius:5px}
-#player{display:none;padding:14px;background:#171717}
-#player iframe{width:100%;aspect-ratio:16/9;border:0}
-#player p{color:#bbb;font-size:12px}
+.watch{
+background:#ed101b;color:white;padding:11px 5px;
+border:0;border-radius:5px;flex:1;font-weight:bold
+}
+.fav{
+background:#333;color:white;padding:10px;
+border:0;border-radius:5px;font-size:18px
+}
+#player{
+display:none;padding:14px;background:#171717;
+margin:15px;border-radius:10px
+}
+#player iframe{
+width:100%;aspect-ratio:16/9;border:0;
+background:black
+}
+#player h2{margin:12px 0}
+.player-actions{display:flex;gap:10px;margin-top:12px}
+.player-actions button{flex:1}
+.external{
+display:block;color:#fff;text-align:center;
+margin-top:12px;padding:10px;
+background:#333;border-radius:5px;text-decoration:none
+}
+.empty{text-align:center;color:#aaa;padding:30px}
 footer{text-align:center;color:#888;padding:30px;font-size:12px}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">CINE<span>PLAY</span></div>
 <nav>
 <button onclick="inicio()">INÍCIO</button>
-<button onclick="mostrarFavoritos()">♥</button>
+<button onclick="mostrarFavoritos()">♥ FAVORITOS</button>
 </nav>
 </header>
 
-<section class="hero" id="topo">
+<section class="hero">
 <h1>Seu cinema começa aqui.</h1>
-<p>Filmes, animações e grandes aventuras.</p>
-<button class="red" onclick="document.getElementById('catalogo').scrollIntoView()">EXPLORAR</button>
+<p>Filmes, clássicos, aventuras e grandes histórias em um só lugar.</p>
+<button class="red" onclick="document.getElementById('catalogo').scrollIntoView()">
+EXPLORAR FILMES
+</button>
 </section>
 
-<div class="ad">ESPAÇO PUBLICITÁRIO</div>
-
-<div class="search">
-<input id="pesquisa" placeholder="🔎 Buscar filmes..." oninput="buscar()">
+<div class="ad">
+ESPAÇO PUBLICITÁRIO<br>
+Publicidade poderá aparecer aqui.
 </div>
 
-<div class="categories">
+<div class="search">
+<input id="pesquisa"
+placeholder="🔎 Buscar filmes..."
+oninput="buscar()">
+</div>
+
+<div class="categories" id="categorias">
 <button class="active" onclick="categoria('Todos',this)">Todos</button>
 <button onclick="categoria('Animação',this)">Animação</button>
 <button onclick="categoria('Aventura',this)">Aventura</button>
+<button onclick="categoria('Comédia',this)">Comédia</button>
+<button onclick="categoria('Terror',this)">Terror</button>
 <button onclick="categoria('Ficção',this)">Ficção</button>
+<button onclick="categoria('Suspense',this)">Suspense</button>
 </div>
 
 <h2 id="catalogo">🍿 Filmes disponíveis</h2>
 <div class="grid" id="filmes"></div>
 
+<h2>🎞️ Clássicos do cinema</h2>
+<p style="color:#aaa;margin:0 18px;font-size:13px">
+Grandes obras da história do cinema.
+</p>
+
+<div class="grid" id="classicos"></div>
+
 <section id="player">
 <h2 id="tituloPlayer"></h2>
-<iframe id="video" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe>
-<p id="credito"></p>
+<iframe id="video"
+allow="autoplay; fullscreen; picture-in-picture"
+allowfullscreen></iframe>
+
+<p id="credito" style="color:#aaa;font-size:12px"></p>
+
+<a id="externo" class="external"
+target="_blank" rel="noopener">
+Abrir fonte original
+</a>
+
+<div class="player-actions">
 <button class="red" onclick="fecharPlayer()">FECHAR FILME</button>
+</div>
 </section>
 
-<div class="ad">ESPAÇO PUBLICITÁRIO</div>
+<div class="ad">
+ESPAÇO PUBLICITÁRIO<br>
+Publicidade poderá aparecer aqui.
+</div>
 
 <footer>
 CINEPLAY © 2026<br>
-Filmes com licenças abertas.<br>
-Créditos aos respectivos criadores.
+Entretenimento e cinema online.<br>
+Os direitos dos conteúdos pertencem aos respectivos titulares.
 </footer>
 
 <script>
+
 const filmes=[
+
 {
 nome:"Big Buck Bunny",
 tipo:"Animação",
 ano:"2008",
 descricao:"Um coelho enfrenta três pequenos encrenqueiros.",
 id:"YE7VzlLtp-4",
-credito:"Blender Foundation • Creative Commons Attribution 3.0"
+fonte:"youtube",
+grupo:"filmes",
+credito:"Blender Foundation - CC BY 3.0"
 },
+
 {
 nome:"Sintel",
 tipo:"Aventura",
 ano:"2010",
 descricao:"Uma jovem parte em busca de seu dragão.",
 id:"eRsGyueVLvQ",
-credito:"Blender Foundation • Creative Commons Attribution 3.0"
+fonte:"youtube",
+grupo:"filmes",
+credito:"Blender Foundation - CC BY 3.0"
 },
+
 {
 nome:"Tears of Steel",
 tipo:"Ficção",
 ano:"2012",
-descricao:"Cientistas tentam salvar a humanidade de uma ameaça.",
+descricao:"Uma aventura futurista cheia de ação.",
 id:"R6MlUcmOul8",
-credito:"Blender Foundation • Creative Commons Attribution 3.0"
+fonte:"youtube",
+grupo:"filmes",
+credito:"Blender Foundation - CC BY 3.0"
+},
+
+{
+nome:"The General",
+tipo:"Aventura",
+ano:"1926",
+descricao:"Uma aventura clássica de Buster Keaton.",
+id:"TheGeneral1926",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"Nosferatu",
+tipo:"Terror",
+ano:"1922",
+descricao:"Um dos vampiros mais famosos do cinema.",
+id:"Nosferatu_most_complete_version_93_mins.",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"Metropolis",
+tipo:"Ficção",
+ano:"1927",
+descricao:"Uma cidade futurista dividida entre classes.",
+id:"metropolis_202511",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"O Gabinete do Dr. Caligari",
+tipo:"Suspense",
+ano:"1920",
+descricao:"Um clássico do cinema expressionista.",
+id:"the-cabinet-of-dr-caligari-1920",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"A Trip to the Moon",
+tipo:"Ficção",
+ano:"1902",
+descricao:"Uma viagem extraordinária à Lua.",
+id:"ATripToTheMoonGeorgeMelies",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"Carnival of Souls",
+tipo:"Terror",
+ano:"1962",
+descricao:"Uma mulher vive experiências misteriosas.",
+id:"CarnivalofSouls",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"The Kid",
+tipo:"Comédia",
+ano:"1921",
+descricao:"Charlie Chaplin em uma história emocionante.",
+id:"turner_video_8",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"The Gold Rush",
+tipo:"Comédia",
+ano:"1925",
+descricao:"Uma aventura inesquecível de Charlie Chaplin.",
+id:"the_gold_rush_1925_1080p",
+fonte:"archive",
+grupo:"classicos"
+},
+
+{
+nome:"Sherlock Jr.",
+tipo:"Comédia",
+ano:"1924",
+descricao:"Um projecionista sonha em ser detetive.",
+id:"sherlockjr",
+fonte:"archive",
+grupo:"classicos"
 }
+
 ];
 
 let favoritos=JSON.parse(localStorage.getItem("cine_favs")||"[]");
+let listaAtual=filmes;
 
-function render(lista=filmes){
-let area=document.getElementById("filmes");
-area.innerHTML="";
-lista.forEach(f=>{
-let i=filmes.indexOf(f);
-let card=document.createElement("div");
-card.className="movie";
-card.innerHTML=`
-<img class="poster" src="https://img.youtube.com/vi/${f.id}/hqdefault.jpg" alt="${f.nome}">
-<div class="info">
-<h3>${f.nome}</h3>
-<p>${f.tipo} • ${f.ano}<br>${f.descricao}</p>
-<div class="actions">
-<button class="watch">▶ ASSISTIR</button>
-<button class="fav">${favoritos.includes(i)?"♥":"♡"}</button>
-</div></div>`;
-card.querySelector(".watch").onclick=()=>assistir(i);
-card.querySelector(".fav").onclick=()=>favoritar(i);
-area.appendChild(card);
-});
+function imagem(f){
+if(f.fonte==="youtube"){
+return "https://img.youtube.com/vi/"+f.id+"/hqdefault.jpg";
+}
+return "https://archive.org/services/img/"+encodeURIComponent(f.id);
 }
 
 function assistir(i){
 let f=filmes[i];
+
 document.getElementById("tituloPlayer").innerText=f.nome;
-document.getElementById("credito").innerText=f.credito;
-document.getElementById("video").src="https://www.youtube.com/embed/"+f.id+"?autoplay=1";
+document.getElementById("credito").innerText=
+f.credito || "Consulte os direitos da versão exibida.";
+
+let url=f.fonte==="youtube"
+?"https://www.youtube.com/embed/"+f.id+"?autoplay=1"
+:"https://archive.org/embed/"+encodeURIComponent(f.id);
+
+document.getElementById("video").src=url;
+
+document.getElementById("externo").href=
+f.fonte==="youtube"
+?"https://www.youtube.com/watch?v="+f.id
+:"https://archive.org/details/"+encodeURIComponent(f.id);
+
 document.getElementById("player").style.display="block";
-document.getElementById("player").scrollIntoView();
+document.getElementById("player").scrollIntoView({behavior:"smooth"});
 }
 
 function fecharPlayer(){
@@ -153,37 +338,113 @@ document.getElementById("video").src="";
 document.getElementById("player").style.display="none";
 }
 
+function criarCard(f){
+let i=filmes.indexOf(f);
+let card=document.createElement("div");
+card.className="movie";
+
+card.innerHTML=`
+<img class="poster" src="${imagem(f)}"
+alt="${f.nome}"
+onerror="this.style.display='none'">
+<div class="info">
+<div class="tag">${f.grupo==="classicos"?"🎞️ CLÁSSICO":"🎬 DESTAQUE"}</div>
+<h3>${f.nome}</h3>
+<p>${f.tipo} • ${f.ano}<br>${f.descricao}</p>
+<div class="actions">
+<button class="watch">▶ ASSISTIR</button>
+<button class="fav">${favoritos.includes(i)?"♥":"♡"}</button>
+</div>
+</div>`;
+
+card.querySelector(".watch").onclick=()=>assistir(i);
+card.querySelector(".fav").onclick=()=>favoritar(i);
+
+return card;
+}
+
+function render(lista=filmes){
+listaAtual=lista;
+
+let area=document.getElementById("filmes");
+let classicos=document.getElementById("classicos");
+
+area.innerHTML="";
+classicos.innerHTML="";
+
+lista.forEach(f=>{
+let card=criarCard(f);
+if(f.grupo==="classicos"){
+classicos.appendChild(card);
+}else{
+area.appendChild(card);
+}
+});
+
+if(!lista.length){
+area.innerHTML='<div class="empty">Nenhum filme encontrado.</div>';
+}
+}
+
 function buscar(){
 let q=document.getElementById("pesquisa").value.toLowerCase();
-render(filmes.filter(f=>(f.nome+" "+f.tipo+" "+f.descricao).toLowerCase().includes(q)));
+
+document.getElementById("catalogo").innerText="🔎 Resultados da pesquisa";
+
+render(filmes.filter(f=>
+(f.nome+" "+f.tipo+" "+f.descricao+" "+f.ano)
+.toLowerCase().includes(q)
+));
 }
 
 function categoria(tipo,b){
-document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".categories button")
+.forEach(x=>x.classList.remove("active"));
+
 b.classList.add("active");
-render(tipo==="Todos"?filmes:filmes.filter(f=>f.tipo===tipo));
+
+document.getElementById("pesquisa").value="";
+document.getElementById("catalogo").innerText="🍿 Filmes disponíveis";
+
+render(tipo==="Todos"
+?filmes
+:filmes.filter(f=>f.tipo===tipo));
 }
 
 function favoritar(i){
-favoritos=favoritos.includes(i)?favoritos.filter(x=>x!==i):[...favoritos,i];
+if(favoritos.includes(i)){
+favoritos=favoritos.filter(x=>x!==i);
+}else{
+favoritos.push(i);
+}
+
 localStorage.setItem("cine_favs",JSON.stringify(favoritos));
-render();
+render(listaAtual);
 }
 
 function mostrarFavoritos(){
 document.getElementById("catalogo").innerText="♥ Meus favoritos";
+document.getElementById("pesquisa").value="";
 render(filmes.filter((f,i)=>favoritos.includes(i)));
 document.getElementById("catalogo").scrollIntoView();
 }
 
 function inicio(){
-document.getElementById("catalogo").innerText="🍿 Filmes disponíveis";
 document.getElementById("pesquisa").value="";
-render();
-window.scrollTo(0,0);
+document.getElementById("catalogo").innerText="🍿 Filmes disponíveis";
+
+document.querySelectorAll(".categories button")
+.forEach(x=>x.classList.remove("active"));
+
+document.querySelector(".categories button").classList.add("active");
+
+render(filmes);
+fecharPlayer();
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 render();
+
 </script>
 </body>
 </html>
