@@ -3,448 +3,194 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>CINEPLAY - Seu cinema online</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEPLAY - Cinema Brasileiro</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{
-background:#080808;padding:18px 16px;
-display:flex;justify-content:space-between;
-align-items:center;position:sticky;top:0;z-index:10
-}
-.logo{font-size:27px;font-weight:bold;color:#ed101b}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #e50914}
+.logo{font-size:28px;font-weight:900;color:#e50914;letter-spacing:1px}
 .logo span{color:white}
-nav button{background:none;color:white;padding:8px;font-size:14px}
-.hero{
-padding:45px 22px;
-background:linear-gradient(90deg,#050505,#650909)
-}
-.hero h1{font-size:34px;margin:0 0 15px}
-.hero p{color:#ddd;font-size:17px;line-height:1.5}
-.red{background:#ed101b;color:white;padding:14px 20px;
-border:0;border-radius:6px;font-weight:bold}
-.ad{
-margin:18px 14px;padding:22px;text-align:center;
-background:#191919;border:1px dashed #555;
-border-radius:8px;color:#aaa
-}
-.search{padding:16px}
-input{
-width:100%;padding:15px;background:#222;
-border:1px solid #444;border-radius:8px;
-color:white;font-size:16px
-}
-.categories{
-display:flex;gap:9px;padding:10px 14px;
-overflow-x:auto
-}
-.categories button{
-background:#252525;color:white;
-border:0;border-radius:22px;
-padding:12px 18px;white-space:nowrap
-}
-.categories button.active{background:#ed101b}
-h2{font-size:22px;margin:22px 18px}
-.grid{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:13px;padding:12px
-}
-.movie{
-background:#1b1b1b;border-radius:10px;overflow:hidden;
-min-width:0
-}
-.poster{
-width:100%;aspect-ratio:2/3;object-fit:cover;
-background:#333;display:block
-}
-.info{padding:11px}
-.info h3{font-size:15px;margin:3px 0 8px}
-.info p{font-size:12px;color:#bbb;line-height:1.5;min-height:48px}
-.tag{font-size:10px;color:#aaa;margin-bottom:9px}
-.actions{display:flex;gap:5px}
-.watch{
-background:#ed101b;color:white;padding:11px 5px;
-border:0;border-radius:5px;flex:1;font-weight:bold
-}
-.fav{
-background:#333;color:white;padding:10px;
-border:0;border-radius:5px;font-size:18px
-}
-#player{
-display:none;padding:14px;background:#171717;
-margin:15px;border-radius:10px
-}
-#player iframe{
-width:100%;aspect-ratio:16/9;border:0;
-background:black
-}
-#player h2{margin:12px 0}
-.player-actions{display:flex;gap:10px;margin-top:12px}
-.player-actions button{flex:1}
-.external{
-display:block;color:#fff;text-align:center;
-margin-top:12px;padding:10px;
-background:#333;border-radius:5px;text-decoration:none
-}
-.empty{text-align:center;color:#aaa;padding:30px}
-footer{text-align:center;color:#888;padding:30px;font-size:12px}
+header small{color:#bbb}
+.hero{padding:45px 6%;background:linear-gradient(90deg,#000 15%,#300 100%)}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{color:#ddd;max-width:500px;line-height:1.5}
+.tag{color:#ff333d;font-weight:bold}
+.container{padding:22px 5%}
+input{width:100%;padding:14px;border:1px solid #444;border-radius:7px;background:#202020;color:white;font-size:16px;margin-bottom:18px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.categories button{background:#292929;color:white;border:1px solid #444;border-radius:20px;padding:9px 15px;cursor:pointer}
+.categories button.active,.categories button:hover{background:#e50914;border-color:#e50914}
+h2{font-size:21px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.movie{background:#1c1c1c;border-radius:9px;overflow:hidden;border:1px solid #333}
+.poster{height:145px;background:linear-gradient(135deg,#390000,#111);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:20px;font-weight:bold;color:#fff}
+.info{padding:12px}
+.info h3{font-size:16px;margin:0 0 7px}
+.info p{font-size:12px;color:#bbb;line-height:1.4;min-height:34px}
+.info button{width:100%;padding:10px;border:0;border-radius:5px;background:#e50914;color:white;font-weight:bold;cursor:pointer;margin-top:5px}
+.info button.favorite{background:#333;margin-top:7px}
+#player{display:none;background:#1c1c1c;padding:15px;border-radius:8px;margin-top:25px}
+#player iframe{width:100%;aspect-ratio:16/9;border:0}
+#player a{color:#ff555d}
+.empty{color:#aaa;text-align:center;padding:30px}
+footer{text-align:center;padding:30px 15px;color:#888;font-size:12px;border-top:1px solid #333;margin-top:35px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:210px}}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">CINE<span>PLAY</span></div>
-<nav>
-<button onclick="inicio()">INÍCIO</button>
-<button onclick="mostrarFavoritos()">♥ FAVORITOS</button>
-</nav>
+ <div class="logo">CINE<span>PLAY</span></div>
+ <small>🇧🇷 Só cinema brasileiro</small>
 </header>
 
 <section class="hero">
-<h1>Seu cinema começa aqui.</h1>
-<p>Filmes, clássicos, aventuras e grandes histórias em um só lugar.</p>
-<button class="red" onclick="document.getElementById('catalogo').scrollIntoView()">
-EXPLORAR FILMES
-</button>
+ <div class="tag">CINEMA NACIONAL</div>
+ <h1>O melhor do Brasil está aqui!</h1>
+ <p>Filmes brasileiros, comédia, drama e histórias que fazem parte da nossa cultura.</p>
 </section>
 
-<div class="ad">
-ESPAÇO PUBLICITÁRIO<br>
-Publicidade poderá aparecer aqui.
-</div>
+<main class="container">
+ <input id="search" type="search" placeholder="Buscar filme brasileiro..." oninput="render()">
 
-<div class="search">
-<input id="pesquisa"
-placeholder="🔎 Buscar filmes..."
-oninput="buscar()">
-</div>
+ <div class="categories">
+  <button class="active" onclick="setCategory('Todos',this)">Todos</button>
+  <button onclick="setCategory('Comédia',this)">Comédia</button>
+  <button onclick="setCategory('Clássico',this)">Clássicos</button>
+  <button onclick="setCategory('Curta',this)">Curtas</button>
+ </div>
 
-<div class="categories" id="categorias">
-<button class="active" onclick="categoria('Todos',this)">Todos</button>
-<button onclick="categoria('Animação',this)">Animação</button>
-<button onclick="categoria('Aventura',this)">Aventura</button>
-<button onclick="categoria('Comédia',this)">Comédia</button>
-<button onclick="categoria('Terror',this)">Terror</button>
-<button onclick="categoria('Ficção',this)">Ficção</button>
-<button onclick="categoria('Suspense',this)">Suspense</button>
-</div>
+ <h2>🎬 Filmes brasileiros</h2>
+ <div class="grid" id="movies"></div>
 
-<h2 id="catalogo">🍿 Filmes disponíveis</h2>
-<div class="grid" id="filmes"></div>
+ <section id="player">
+  <h2 id="playerTitle">Assistir filme</h2>
+  <iframe id="video" allowfullscreen
+   referrerpolicy="strict-origin-when-cross-origin"
+   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
+  </iframe>
+  <p>Vídeo disponibilizado pelo canal oficial de origem.</p>
+  <a id="sourceLink" target="_blank" rel="noopener">Abrir vídeo no YouTube</a>
+ </section>
 
-<h2>🎞️ Clássicos do cinema</h2>
-<p style="color:#aaa;margin:0 18px;font-size:13px">
-Grandes obras da história do cinema.
-</p>
-
-<div class="grid" id="classicos"></div>
-
-<section id="player">
-<h2 id="tituloPlayer"></h2>
-<iframe id="video"
-allow="autoplay; fullscreen; picture-in-picture"
-allowfullscreen></iframe>
-
-<p id="credito" style="color:#aaa;font-size:12px"></p>
-
-<a id="externo" class="external"
-target="_blank" rel="noopener">
-Abrir fonte original
-</a>
-
-<div class="player-actions">
-<button class="red" onclick="fecharPlayer()">FECHAR FILME</button>
-</div>
-</section>
-
-<div class="ad">
-ESPAÇO PUBLICITÁRIO<br>
-Publicidade poderá aparecer aqui.
-</div>
+ <h2>🇧🇷 Mais cinema nacional</h2>
+ <p style="color:#bbb;line-height:1.6">
+  Explore também os catálogos brasileiros:
+ </p>
+ <p><a style="color:#ff555d" href="https://www.youtube.com/@TelaNacional" target="_blank">Tela Nacional — YouTube</a></p>
+ <p><a style="color:#ff555d" href="https://www.youtube.com/@museumazzaropi" target="_blank">Museu Mazzaropi — YouTube</a></p>
+ <p><a style="color:#ff555d" href="https://www.bcc.cinemateca.org.br/" target="_blank">Banco de Conteúdos Culturais — Cinemateca</a></p>
+</main>
 
 <footer>
-CINEPLAY © 2026<br>
-Entretenimento e cinema online.<br>
-Os direitos dos conteúdos pertencem aos respectivos titulares.
+ CINEPLAY © 2026 — Cinema brasileiro<br><br>
+ Os vídeos são exibidos a partir de suas fontes oficiais.
+ CINEPLAY não hospeda nem redistribui os arquivos dos filmes.
 </footer>
 
 <script>
-
-const filmes=[
-
-{
-nome:"Big Buck Bunny",
-tipo:"Animação",
-ano:"2008",
-descricao:"Um coelho enfrenta três pequenos encrenqueiros.",
-id:"YE7VzlLtp-4",
-fonte:"youtube",
-grupo:"filmes",
-credito:"Blender Foundation - CC BY 3.0"
-},
-
-{
-nome:"Sintel",
-tipo:"Aventura",
-ano:"2010",
-descricao:"Uma jovem parte em busca de seu dragão.",
-id:"eRsGyueVLvQ",
-fonte:"youtube",
-grupo:"filmes",
-credito:"Blender Foundation - CC BY 3.0"
-},
-
-{
-nome:"Tears of Steel",
-tipo:"Ficção",
-ano:"2012",
-descricao:"Uma aventura futurista cheia de ação.",
-id:"R6MlUcmOul8",
-fonte:"youtube",
-grupo:"filmes",
-credito:"Blender Foundation - CC BY 3.0"
-},
-
-{
-nome:"The General",
-tipo:"Aventura",
-ano:"1926",
-descricao:"Uma aventura clássica de Buster Keaton.",
-id:"TheGeneral1926",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"Nosferatu",
-tipo:"Terror",
-ano:"1922",
-descricao:"Um dos vampiros mais famosos do cinema.",
-id:"Nosferatu_most_complete_version_93_mins.",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"Metropolis",
-tipo:"Ficção",
-ano:"1927",
-descricao:"Uma cidade futurista dividida entre classes.",
-id:"metropolis_202511",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"O Gabinete do Dr. Caligari",
-tipo:"Suspense",
-ano:"1920",
-descricao:"Um clássico do cinema expressionista.",
-id:"the-cabinet-of-dr-caligari-1920",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"A Trip to the Moon",
-tipo:"Ficção",
-ano:"1902",
-descricao:"Uma viagem extraordinária à Lua.",
-id:"ATripToTheMoonGeorgeMelies",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"Carnival of Souls",
-tipo:"Terror",
-ano:"1962",
-descricao:"Uma mulher vive experiências misteriosas.",
-id:"CarnivalofSouls",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"The Kid",
-tipo:"Comédia",
-ano:"1921",
-descricao:"Charlie Chaplin em uma história emocionante.",
-id:"turner_video_8",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"The Gold Rush",
-tipo:"Comédia",
-ano:"1925",
-descricao:"Uma aventura inesquecível de Charlie Chaplin.",
-id:"the_gold_rush_1925_1080p",
-fonte:"archive",
-grupo:"classicos"
-},
-
-{
-nome:"Sherlock Jr.",
-tipo:"Comédia",
-ano:"1924",
-descricao:"Um projecionista sonha em ser detetive.",
-id:"sherlockjr",
-fonte:"archive",
-grupo:"classicos"
-}
-
+const films = [
+ {
+  title:"Betão Ronca Ferro",
+  year:"1970",
+  category:"Comédia",
+  description:"Mazzaropi em uma divertida aventura no circo.",
+  id:"mLczK9zHgVw",
+  source:"Museu Mazzaropi"
+ },
+ {
+  title:"O Jeca e a Freira",
+  year:"Filme brasileiro",
+  category:"Clássico",
+  description:"Uma produção nacional disponível no canal Tela Nacional.",
+  id:"BSUy1cVRHCI",
+  source:"Tela Nacional"
+ },
+ {
+  title:"Dia de Folga",
+  year:"Curta-metragem",
+  category:"Curta",
+  description:"Curta brasileiro disponível no canal Tela Nacional.",
+  id:"EOHK6ABFsJM",
+  source:"Tela Nacional"
+ }
 ];
 
-let favoritos=JSON.parse(localStorage.getItem("cine_favs")||"[]");
-let listaAtual=filmes;
+let category="Todos";
+let favorites=JSON.parse(localStorage.getItem("cineplay_favorites")||"[]");
 
-function imagem(f){
-if(f.fonte==="youtube"){
-return "https://img.youtube.com/vi/"+f.id+"/hqdefault.jpg";
-}
-return "https://archive.org/services/img/"+encodeURIComponent(f.id);
-}
-
-function assistir(i){
-let f=filmes[i];
-
-document.getElementById("tituloPlayer").innerText=f.nome;
-document.getElementById("credito").innerText=
-f.credito || "Consulte os direitos da versão exibida.";
-
-let url=f.fonte==="youtube"
-?"https://www.youtube.com/embed/"+f.id+"?autoplay=1"
-:"https://archive.org/embed/"+encodeURIComponent(f.id);
-
-document.getElementById("video").src=url;
-
-document.getElementById("externo").href=
-f.fonte==="youtube"
-?"https://www.youtube.com/watch?v="+f.id
-:"https://archive.org/details/"+encodeURIComponent(f.id);
-
-document.getElementById("player").style.display="block";
-document.getElementById("player").scrollIntoView({behavior:"smooth"});
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
 }
 
-function fecharPlayer(){
-document.getElementById("video").src="";
-document.getElementById("player").style.display="none";
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=films.filter(f=>
+  (category==="Todos"||f.category===category) &&
+  (f.title.toLowerCase().includes(query)||f.description.toLowerCase().includes(query))
+ );
+
+ const area=document.getElementById("movies");
+ area.innerHTML="";
+
+ if(!list.length){
+  area.innerHTML='<div class="empty">Nenhum filme encontrado.</div>';
+  return;
+ }
+
+ list.forEach(f=>{
+  const isFav=favorites.includes(f.id);
+  const card=document.createElement("article");
+  card.className="movie";
+
+  const poster=document.createElement("div");
+  poster.className="poster";
+  poster.textContent="🇧🇷 "+f.title;
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const title=document.createElement("h3");
+  title.textContent=f.title;
+
+  const description=document.createElement("p");
+  description.textContent=f.description+" • "+f.year;
+
+  const play=document.createElement("button");
+  play.textContent="▶ ASSISTIR";
+  play.onclick=()=>watch(f);
+
+  const fav=document.createElement("button");
+  fav.className="favorite";
+  fav.textContent=isFav?"♥ Favorito":"♡ Adicionar aos favoritos";
+  fav.onclick=()=>toggleFavorite(f.id);
+
+  info.append(title,description,play,fav);
+  card.append(poster,info);
+  area.append(card);
+ });
 }
 
-function criarCard(f){
-let i=filmes.indexOf(f);
-let card=document.createElement("div");
-card.className="movie";
-
-card.innerHTML=`
-<img class="poster" src="${imagem(f)}"
-alt="${f.nome}"
-onerror="this.style.display='none'">
-<div class="info">
-<div class="tag">${f.grupo==="classicos"?"🎞️ CLÁSSICO":"🎬 DESTAQUE"}</div>
-<h3>${f.nome}</h3>
-<p>${f.tipo} • ${f.ano}<br>${f.descricao}</p>
-<div class="actions">
-<button class="watch">▶ ASSISTIR</button>
-<button class="fav">${favoritos.includes(i)?"♥":"♡"}</button>
-</div>
-</div>`;
-
-card.querySelector(".watch").onclick=()=>assistir(i);
-card.querySelector(".fav").onclick=()=>favoritar(i);
-
-return card;
+function watch(f){
+ const player=document.getElementById("player");
+ document.getElementById("playerTitle").textContent=f.title;
+ document.getElementById("video").src="https://www.youtube-nocookie.com/embed/"+f.id;
+ document.getElementById("sourceLink").href="https://www.youtube.com/watch?v="+f.id;
+ player.style.display="block";
+ player.scrollIntoView({behavior:"smooth"});
 }
 
-function render(lista=filmes){
-listaAtual=lista;
-
-let area=document.getElementById("filmes");
-let classicos=document.getElementById("classicos");
-
-area.innerHTML="";
-classicos.innerHTML="";
-
-lista.forEach(f=>{
-let card=criarCard(f);
-if(f.grupo==="classicos"){
-classicos.appendChild(card);
-}else{
-area.appendChild(card);
-}
-});
-
-if(!lista.length){
-area.innerHTML='<div class="empty">Nenhum filme encontrado.</div>';
-}
-}
-
-function buscar(){
-let q=document.getElementById("pesquisa").value.toLowerCase();
-
-document.getElementById("catalogo").innerText="🔎 Resultados da pesquisa";
-
-render(filmes.filter(f=>
-(f.nome+" "+f.tipo+" "+f.descricao+" "+f.ano)
-.toLowerCase().includes(q)
-));
-}
-
-function categoria(tipo,b){
-document.querySelectorAll(".categories button")
-.forEach(x=>x.classList.remove("active"));
-
-b.classList.add("active");
-
-document.getElementById("pesquisa").value="";
-document.getElementById("catalogo").innerText="🍿 Filmes disponíveis";
-
-render(tipo==="Todos"
-?filmes
-:filmes.filter(f=>f.tipo===tipo));
-}
-
-function favoritar(i){
-if(favoritos.includes(i)){
-favoritos=favoritos.filter(x=>x!==i);
-}else{
-favoritos.push(i);
-}
-
-localStorage.setItem("cine_favs",JSON.stringify(favoritos));
-render(listaAtual);
-}
-
-function mostrarFavoritos(){
-document.getElementById("catalogo").innerText="♥ Meus favoritos";
-document.getElementById("pesquisa").value="";
-render(filmes.filter((f,i)=>favoritos.includes(i)));
-document.getElementById("catalogo").scrollIntoView();
-}
-
-function inicio(){
-document.getElementById("pesquisa").value="";
-document.getElementById("catalogo").innerText="🍿 Filmes disponíveis";
-
-document.querySelectorAll(".categories button")
-.forEach(x=>x.classList.remove("active"));
-
-document.querySelector(".categories button").classList.add("active");
-
-render(filmes);
-fecharPlayer();
-window.scrollTo({top:0,behavior:"smooth"});
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("cineplay_favorites",JSON.stringify(favorites));
+ render();
 }
 
 render();
-
 </script>
 </body>
 </html>
